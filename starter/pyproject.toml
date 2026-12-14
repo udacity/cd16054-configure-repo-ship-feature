@@ -1,0 +1,15 @@
+[project]
+name = "auth-service"
+version = "0.1.0"
+description = "A legacy authentication module: users, sessions and password utilities. See FEATURE_BRIEF.md."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

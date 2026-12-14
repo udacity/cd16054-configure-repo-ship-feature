@@ -62,7 +62,7 @@ uv run python self-check.py
 
 ## Project Instructions
 
-The full instructions are on the Project Instructions page in the classroom. In short, you:
+The full instructions are in [`starter/INSTRUCTIONS.md`](starter/INSTRUCTIONS.md), and on the Project Instructions pages in the classroom. In short, you:
 
 1. Write repository instructions, `AGENTS.md`, and a path-specific security rule for `src/`.
 2. Package the team review checklist as an explicit skill and as a read-only custom agent.

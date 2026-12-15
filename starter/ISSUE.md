@@ -1,6 +1,6 @@
 # Follow-Up Issue
 
-Pick one `FIXME` or `TODO` in `src/` that your feature work didn't address, and write it up as an issue the Copilot cloud agent could take on. Use the issue shape from the issue-delegation exercise: a Title, Summary, Acceptance Criteria, In Scope, Out Of Scope and Definition Of Done. Link the issue to `FOLLOWUP_BRIEF.md`.
+Pick one `FIXME` or `TODO` in `src/` that your feature work didn't address, and write it up as an issue the Copilot cloud agent could take on. Use these headings: a Title, Summary, Acceptance Criteria, In Scope, Out Of Scope and Definition Of Done. Link the issue to `FOLLOWUP_BRIEF.md`.
 
 ## Title
 

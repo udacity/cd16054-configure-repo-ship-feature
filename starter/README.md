@@ -6,6 +6,9 @@ A small legacy authentication module: a user store, a session store, and passwor
 
 ```
 .
+├── .github/
+│   └── hooks/
+│       └── pretooluse.py # preToolUse hook skeleton (you finish it)
 ├── src/
 │   ├── auth.py          # register, login, logout
 │   ├── session.py       # session token store

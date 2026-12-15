@@ -1,8 +1,54 @@
 # Project Instructions
 
-Set up your environment first: follow **Getting Started** in the repository README. You should see `9 passed, 2 failed` from `uv run pytest --tb=short` before you start.
+You've inherited a small, unconfigured Python authentication service. It stores passwords with unsalted MD5, issues 32-bit session tokens, reveals whether an email address is registered, and has two failing tests. Before your team hands it to coding agents, you configure it so GitHub Copilot follows the team's conventions, can't run dangerous commands, and has the documentation it needs. Then you use that configuration to ship a replacement password utility and hand off the next task.
 
 The project has two parts. In Part 1, you configure the repository for coding agents. In Part 2, you put that configuration to work.
+
+## Setup
+
+You need:
+
+- VS Code 1.148 or later, with GitHub Copilot signed in
+- Python 3.12 or later (tested on 3.14) and [uv](https://docs.astral.sh/uv/)
+- git, a GitHub account, and a bash shell (on Windows, Git Bash or WSL)
+- Node.js 22 or later, for the Context7 MCP server and GitHub Copilot CLI
+- GitHub Copilot CLI 1.0.117, if your Copilot plan includes it. If it doesn't, use the stand-in, `tools/fake-copilot.sh`.
+
+1. Open a terminal in the `starter` folder.
+2. Create the environment and install the test dependency:
+
+   ```bash
+   uv sync --python 3.14 --extra dev
+   ```
+
+3. Install and sign in to Copilot CLI. Skip this if you use the stand-in.
+
+   ```bash
+   npm install -g @github/copilot@1.0.117
+   copilot
+   ```
+
+   Sign in when prompted, then exit. Check that `copilot --help` lists `-p`, `-s`, `--no-ask-user` and `--deny-tool`.
+
+4. Make the `starter` folder the root of a new private repository on your GitHub account, and push it. You can make it public when you submit. Open `starter` itself in VS Code, because Copilot reads configuration from the root of the folder you open.
+
+   ```bash
+   git init
+   git add .
+   git commit -m "Starter"
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/<your-repo>.git
+   git push -u origin main
+   ```
+
+5. Run the tests and the self-check:
+
+   ```bash
+   uv run pytest --tb=short
+   uv run python self-check.py
+   ```
+
+   You should see `9 passed, 2 failed`. The failures are `test_duplicate_email_rejected` and `test_session_token_is_sufficiently_long`, two real bugs you fix in Part 2. At the start, nearly every self-check fails; it lists what's left to do.
 
 ## Part 1: Configure the Repository
 

@@ -26,7 +26,7 @@ A small legacy authentication module: a user store, a session store, and passwor
 ## Markdown Files in This Folder
 
 - `README.md`: this file.
-- `INSTRUCTIONS.md`: the step-by-step project instructions, tasks, verification tests and submission checklist.
+- `INSTRUCTIONS.md`: the project: setup, steps, tasks, how to check your work, and how to submit. Start here.
 - `FEATURE_BRIEF.md`: the brief for the password hashing utility you build.
 - `CHANGE_REQUEST.md`: a scope change you apply partway through the build. Read it only after the utility's tests pass.
 - `DENY_LIST.md`: the command categories and network allowlist your `preToolUse` hook enforces.

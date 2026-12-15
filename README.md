@@ -4,7 +4,7 @@ This repository holds the starter code for the Udacity course project *Configure
 
 ## Getting Started
 
-Clone the repository and work in the `starter/` folder. Start with [`starter/INSTRUCTIONS.md`](starter/INSTRUCTIONS.md): it covers setup, every step, the tasks, how to check your work, and how to submit.
+The project is designed for the Udacity workspace, which has these files loaded. To work on your own machine instead, clone the repository and work in the `starter/` folder. Start with [`starter/INSTRUCTIONS.md`](starter/INSTRUCTIONS.md): it covers setup, every step, the tasks, how to check your work, and how to submit.
 
 ```bash
 git clone https://github.com/udacity/cd16054-configure-repo-ship-feature.git

@@ -6,55 +6,144 @@ The project has two parts. In Part 1, you configure the repository for coding ag
 
 ## Setup
 
-You need:
+### Your workspace
 
-- VS Code 1.148 or later, with GitHub Copilot signed in
-- Python 3.12 or later (tested on 3.14) and [uv](https://docs.astral.sh/uv/)
-- git, a GitHub account, and a bash shell (on Windows, Git Bash or WSL)
-- Node.js 22 or later, for the Context7 MCP server and GitHub Copilot CLI
-- GitHub Copilot CLI 1.0.117, if your Copilot plan includes it. If it doesn't, use the stand-in, `tools/fake-copilot.sh`.
+You complete this project in a Udacity workspace: a lab with VS Code, GitHub Copilot and GitHub Copilot CLI already installed, and the project files already loaded. You don't need to install anything on your own machine.
 
-1. Open a terminal in the `starter` folder.
+You can also work locally if you prefer. The optional section at the end of this setup explains how.
+
+> ⚠️ The optional step in Part 2 that assigns your follow-up issue to the Copilot cloud agent needs a GitHub repository of your own, with cloud agent access on your account. It uses premium requests. Everything you're assessed on works without it.
+
+### Project files
+
+The project folder in your workspace looks like this:
+
+```
+.
+├── src/
+│   ├── auth.py          # register, login, logout
+│   ├── session.py       # session token store
+│   ├── users.py         # user record store
+│   └── utils.py         # password hashing, email normalization, token generation
+├── tests/
+│   ├── test_auth.py
+│   └── test_users.py
+├── scripts/
+│   └── diagnose.sh      # pipeline diagnosis script (you finish it)
+├── tools/
+│   ├── fake-copilot.sh  # stand-in for Copilot CLI
+│   └── recorded-diagnosis.md
+├── INSTRUCTIONS.md      # these project instructions, as one file
+├── FEATURE_BRIEF.md     # the feature you build
+├── CHANGE_REQUEST.md    # a scope change you apply partway through
+├── DENY_LIST.md         # what your hook blocks
+├── ISSUE.md             # template: follow-up issue
+├── FOLLOWUP_BRIEF.md    # template: follow-up brief
+├── CAPSTONE.md          # template: your project journal
+├── self-check.py        # checks the objective parts of the project
+└── pyproject.toml
+```
+
+**Files you edit or fill in**
+
+- `src/` and `tests/`: you fix two bugs, add `src/password.py` and its tests, and update callers when the change request arrives.
+- `scripts/diagnose.sh`: a skeleton. Its `TODO` comments mark each part you write.
+- `ISSUE.md`, `FOLLOWUP_BRIEF.md` and `CAPSTONE.md`: templates. Replace every `TODO`.
+- New files you create: everything under `.github/`, `AGENTS.md` and `.mcp.json`.
+
+**Files you leave as they are**
+
+- `tests/test_auth.py` and `tests/test_users.py`. Fix the code, not the tests.
+- `FEATURE_BRIEF.md`, `CHANGE_REQUEST.md` and `DENY_LIST.md`. These are your specifications.
+- `tools/`, `self-check.py` and `INSTRUCTIONS.md`.
+
+### Setup steps
+
+1. Open the workspace. VS Code opens with the project folder as its root. Keep it that way: Copilot reads your configuration (`.github/`, `AGENTS.md` and `.mcp.json`) from the root of the folder VS Code has open.
+
+2. Open the Copilot Chat view. If Copilot asks you to sign in, sign in with your GitHub account. Confirm that you can switch to agent mode.
+
+3. Open a terminal in VS Code (**Terminal > New Terminal**) and install the test dependency (`pytest==9.2.0`):
+
+   ```bash
+   uv sync --extra dev
+   ```
+
+4. Start Copilot CLI and sign in if it asks you to, then exit:
+
+   ```bash
+   copilot
+   ```
+
+   Confirm that the flags the project uses are available:
+
+   ```bash
+   copilot --help
+   ```
+
+   Look for `-p`, `-s`, `--no-ask-user` and `--deny-tool`.
+
+No environment variables are needed. `scripts/diagnose.sh` reads one optional variable, `COPILOT_CMD`, which you set to `tools/fake-copilot.sh` to use the stand-in if the CLI isn't available. Part 2 shows how.
+
+### Verify your setup
+
+Run the tests in the workspace terminal:
+
+```bash
+uv run pytest --tb=short
+```
+
+You should see `9 passed, 2 failed`. The failures are `test_duplicate_email_rejected` and `test_session_token_is_sufficiently_long`. They're real bugs, and you fix them in the project.
+
+Run the self-check:
+
+```bash
+uv run python self-check.py
+```
+
+At the start, nearly every check fails. That's expected: the self-check lists what's left to do, and you run it again before you submit.
+
+### Optional: work on your own machine
+
+If you'd rather work locally, you need:
+
+- VS Code 1.148 or later, with the GitHub Copilot extension signed in. Agent mode, custom instructions, skills, custom agents and hooks need to be available to your account.
+- Python 3.12 or later (the project is tested on Python 3.14.7), and [uv](https://docs.astral.sh/uv/)
+- git, and a GitHub account
+- Node.js 22 or later, for the Context7 MCP server and Copilot CLI
+- A shell that runs bash scripts. On Windows, use Git Bash or WSL.
+
+> ⚠️ Locally, GitHub Copilot uses your own Copilot plan. Agent mode, MCP tool calls and Copilot CLI requests count against its usage. Copilot CLI 1.0.117 needs a plan that includes it; if yours doesn't, use the stand-in at `tools/fake-copilot.sh`.
+
+1. Clone the starter repository and move into the project folder:
+
+   ```bash
+   git clone https://github.com/udacity/cd16054-configure-repo-ship-feature.git
+   cd cd16054-configure-repo-ship-feature/starter
+   ```
+
 2. Create the environment and install the test dependency:
 
    ```bash
    uv sync --python 3.14 --extra dev
    ```
 
-3. Install and sign in to Copilot CLI. Skip this if you use the stand-in.
+3. Install Copilot CLI and sign in. Skip this step if you use the stand-in.
 
    ```bash
    npm install -g @github/copilot@1.0.117
    copilot
    ```
 
-   Sign in when prompted, then exit. Check that `copilot --help` lists `-p`, `-s`, `--no-ask-user` and `--deny-tool`.
+4. Open the `starter` folder itself in VS Code, not the clone above it, so that it's the root Copilot reads configuration from.
 
-4. Make the `starter` folder the root of a new private repository on your GitHub account, and push it. You can make it public when you submit. Open `starter` itself in VS Code, because Copilot reads configuration from the root of the folder you open.
-
-   ```bash
-   git init
-   git add .
-   git commit -m "Starter"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-
-5. Run the tests and the self-check:
-
-   ```bash
-   uv run pytest --tb=short
-   uv run python self-check.py
-   ```
-
-   You should see `9 passed, 2 failed`. The failures are `test_duplicate_email_rejected` and `test_session_token_is_sufficiently_long`, two real bugs you fix in Part 2. At the start, nearly every self-check fails; it lists what's left to do.
+Then run the checks under **Verify your setup** above.
 
 ## Part 1: Configure the Repository
 
 You're the engineer your team asked to make an aging authentication service ready for coding agents. In this part, you build the configuration: instructions that encode the codebase's conventions, a review checklist the agent can run, a hook that blocks dangerous tool calls, and a documentation server with only the tools you need. In Part 2, you put that configuration to work. Teams that adopt coding agents need someone who can do this setup and show that it works, so it's a skill you can take straight to the job.
 
-Work in the `starter/` folder, opened in VS Code as the repository root. Record what you see in `CAPSTONE.md` as you go. Its sections match the steps below.
+Work in the project folder in your workspace, which VS Code has open as its root. (If you work locally, open the `starter/` folder as the root.) Record what you see in `CAPSTONE.md` as you go. Its sections match the steps below.
 
 ### Step 1: Instructions in layers
 
@@ -139,7 +228,7 @@ Complete these tasks before you start Part 2.
 
 ### Verify your configuration
 
-Run these checks from `starter/` before you start Part 2.
+Run these checks in a terminal in the project folder before you start Part 2.
 
 **Test 1 — The hook denies a deny-list command**
 
@@ -206,7 +295,7 @@ This follows the pattern of `review-diff.sh` in the *Automate a Diff Review* exe
 
 You can ask Copilot to help you fill in the skeleton. Either way, you confirm the exit codes yourself.
 
-If your Copilot plan doesn't include the CLI, set `COPILOT_CMD=tools/fake-copilot.sh` to use the stand-in. It prints a recorded diagnosis, and `FAKE_MODE=error` makes it fail, so you can test your error handling. Your two runs will be identical; say so in your journal.
+Copilot CLI is installed in your workspace. If it isn't available to you (for example, if you work locally and your Copilot plan doesn't include it), set `COPILOT_CMD=tools/fake-copilot.sh` to use the stand-in. It prints a recorded diagnosis, and `FAKE_MODE=error` makes it fail, so you can test your error handling. Your two runs will be identical; say so in your journal.
 
 Run the script twice on the failing tests, saving each report as `reports/test_diagnosis.run1.md` and `run2.md`. Compare them, and decide where a step like this belongs.
 
@@ -224,7 +313,7 @@ Run the script twice on the failing tests, saving each report as `reports/test_d
 
 Pick one `FIXME` or `TODO` that's still in `src/`. Fill in `ISSUE.md` as an issue an agent could pick up without asking questions, in the shape you used in the *Delegate an Issue* exercise. Add a plan for reviewing the draft pull request it would produce. Fill in `FOLLOWUP_BRIEF.md` with the brief that goes with it.
 
-Optional: create the issue in your GitHub repository, assign it to Copilot, and carry out your review plan on the draft pull request.
+Optional: push the project folder to a repository on your GitHub account, create the issue there, assign it to Copilot, and carry out your review plan on the draft pull request.
 
 ### Step 8: Reflect
 
@@ -247,7 +336,7 @@ Complete these tasks, then check the submission checklist below.
 
 ### Verify your implementation
 
-Before submitting, run these test scenarios from `starter/` and confirm the expected outputs.
+Before submitting, run these test scenarios in a terminal in the project folder and confirm the expected outputs.
 
 **Test 1 — Every test passes**
 
@@ -307,10 +396,9 @@ Before submitting, confirm you have included:
 
 When you're ready to submit, review the **Project Rubric** in the classroom to confirm that you've met every requirement.
 
-You can submit your project in either of two ways:
+TODO: How to submit from the workspace.
 
-- **A GitHub repository.** Reviewers can't open a private repository, so make yours public before you submit, and submit its URL. Your `starter/` folder is the repository root.
-- **A zip file** of your `starter/` folder.
+TODO: How to submit if you worked locally.
 
 Your submission includes:
 
@@ -319,7 +407,7 @@ Your submission includes:
 - Your changes to `src/` and `tests/`
 - `ISSUE.md`, `FOLLOWUP_BRIEF.md` and `CAPSTONE.md`
 
-Run both of these from `starter/` before you submit, and check that both pass:
+Run both of these in a terminal in the project folder before you submit, and check that both pass:
 
 ```bash
 uv run pytest
@@ -328,8 +416,9 @@ uv run python self-check.py
 
 ### Common submission mistakes
 
-- **Missing `.github/`.** Folders whose names start with a dot are hidden in many file browsers and are easy to leave out of a zip. Check that `.github/` and `.mcp.json` are in your submission.
-- **Including the virtual environment.** Leave out `.venv/`, `.pytest_cache/` and `__pycache__/`. They're large and reviewers rebuild them. The included `.gitignore` already keeps them out of a repository.
+- **Missing `.github/`.** Folders and files whose names start with a dot are hidden in many file browsers and are easy to leave out. Check that `.github/` and `.mcp.json` are in your submission.
 - **Edited tests.** The two tests that failed at the start pass because you fixed the code, not because you changed the tests.
 - **A `TODO` left behind.** The self-check flags any left in `scripts/diagnose.sh`, `ISSUE.md`, `FOLLOWUP_BRIEF.md` and `CAPSTONE.md`.
 - **A thin journal.** `CAPSTONE.md` is read as closely as your code. Rules that didn't fire, hook denials that blocked something legitimate, and places the agent drifted are the observations reviewers look for. Don't leave them out because they look like failures.
+
+TODO: Any mistakes specific to the submission method.
